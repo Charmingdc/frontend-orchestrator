@@ -21,7 +21,7 @@ Instead of duplicating specialist knowledge, it delegates to established fronten
 Install using the Skills CLI:
 
 ```bash
-npx skills add YOUR_GITHUB_USERNAME/frontend-orchestrator --skill frontend-orchestrator
+npx skills add charmingdc/frontend-orchestrator --skill frontend-orchestrator
 ```
 
 ## Specialist Dependencies
