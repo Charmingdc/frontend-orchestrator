@@ -1,32 +1,30 @@
 # Frontend Orchestrator
 
-A frontend design and implementation orchestrator for AI coding agents.
+A frontend design orchestrator for AI coding agents that coordinates specialist skills and UI inspiration MCPs to build distinctive, accessible, and production-quality interfaces.
 
-Frontend Orchestrator coordinates specialist agent skills and design inspiration MCPs to help build distinctive, accessible, responsive, and production-quality interfaces.
-
-Instead of duplicating specialist knowledge, it delegates to established frontend design, accessibility, design engineering, and interaction skills.
+Rather than duplicating existing expertise, it delegates to specialised skills and uses design references to guide implementation.
 
 ## Features
 
 - **Design orchestration:** Coordinates specialist frontend design skills.
-- **UI inspiration:** Uses Inspo MCP for real-world product interfaces.
-- **Creative inspiration:** Uses Godly MCP for distinctive website designs.
+- **UI inspiration:** Uses Inspo MCP for real-world product interfaces and design systems.
+- **Creative inspiration:** Uses Godly MCP for distinctive websites and visual direction.
 - **Design engineering:** Applies thoughtful interaction and implementation principles.
 - **Accessibility:** Integrates accessibility throughout development.
 - **Micro-interactions:** Introduces meaningful interactions where appropriate.
-- **Final polish:** Coordinates final visual and functional quality assessments.
+- **Final polish:** Coordinates visual and functional quality assessments.
 
 ## Installation
 
 Install using the Skills CLI:
 
-```bash
-npx skills add charmingdc/frontend-orchestrator --skill frontend-orchestrator
-```
+\`\`\`bash
+npx skills add charmingdc/frontend-orchestrator
+\`\`\`
 
 ## Specialist Dependencies
 
-The orchestrator works alongside these specialist skills:
+Install these skills separately to enable the complete orchestration workflow.
 
 | Skill | Purpose |
 |---|---|
@@ -35,45 +33,44 @@ The orchestrator works alongside these specialist skills:
 | [Accessibility](https://www.skills.sh/addyosmani/web-quality-skills/accessibility) | Accessibility implementation and auditing |
 | [Impeccable](https://www.skills.sh/pbakaus/impeccable) | Design refinement, delight, and polish |
 
-Install these separately for the intended orchestration workflow.
-
 ## MCP Dependencies
 
-Configure these MCP servers separately in your AI coding environment:
+Configure these MCP servers separately in your AI coding environment.
 
-- [Inspo MCP](https://inspomcp.dev/) — Production UI references, components, and design systems.
-- [Godly MCP](https://github.com/noahchalifour/godly-mcp-server) — Creative websites, layouts, and visual inspiration.
+| MCP | Purpose |
+|---|---|
+| [Inspo MCP](https://inspomcp.dev/) | Production UI references, components, layouts, and design systems |
+| [Godly MCP](https://github.com/noahchalifour/godly-mcp-server) | Creative websites, landing pages, and visual inspiration |
+
+The orchestrator determines when each MCP is relevant rather than invoking both for every task.
 
 ## How It Works
 
-Frontend Orchestrator determines which specialist skills and inspiration resources are relevant to each task.
+Frontend Orchestrator follows a flexible workflow:
 
-It follows a flexible workflow:
+1. **Understand:** Inspect the task, product, and existing codebase.
+2. **Research:** Gather relevant visual references using Inspo and/or Godly.
+3. **Implement:** Apply frontend design and design engineering guidance.
+4. **Accessibility:** Integrate accessibility throughout implementation and conduct a dedicated audit.
+5. **Delight:** Introduce meaningful micro-interactions where appropriate.
+6. **Polish:** Perform a final visual and functional assessment.
 
-1. Understand the task and existing codebase.
-2. Establish the design direction.
-3. Research relevant visual references.
-4. Implement using specialist design guidance.
-5. Apply accessibility requirements.
-6. Introduce meaningful micro-interactions where appropriate.
-7. Conduct final quality assessment.
-
-Not every task requires every specialist or MCP.
+Not every task requires every specialist skill or MCP.
 
 ## Project Structure
 
-```text
+\`\`\`text
 frontend-orchestrator/
-└── skills/
-    └── frontend-orchestrator/
-        ├── SKILL.md
-        └── references/
-            └── routing.md
-```
+├── SKILL.md
+├── README.md
+├── LICENSE
+└── references/
+    └── routing.md
+\`\`\`
 
 ## Philosophy
 
-Good frontend development is more than making interfaces functional.
+Good frontend development goes beyond making interfaces functional.
 
 It requires intentional design, thoughtful engineering, accessibility, and attention to detail.
 
