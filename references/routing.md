@@ -1,230 +1,238 @@
-Frontend Resource Routing
+# Frontend Resource Routing
 
-Use this guide to decide which specialist skills and MCP servers to invoke during frontend work.
+This document defines how the Frontend Orchestrator selects and coordinates specialist skills and UI inspiration MCPs.
 
-1. Specialist Skills
+The goal is to use the right resource for the right task without loading everything unnecessarily.
 
-frontend-design
+## 1. Specialist Skills
 
-Source: https://www.skills.sh/anthropics/skills/frontend-design
+Install these skills separately. Referencing a skill here does not automatically install it or make it available to an agent.
 
-Role: Primary frontend design authority.
+| Skill | Responsibility | Reference |
+|---|---|---|
+| Frontend Design | Overall interface design, visual direction, layout, and frontend quality | https://www.skills.sh/anthropics/skills/frontend-design |
+| Emil Design Engineering | Interaction design, animation, transitions, and design engineering | https://www.skills.sh/emilkowalski/skills/emil-design-eng |
+| Accessibility | Accessibility principles, implementation, and auditing | https://www.skills.sh/addyosmani/web-quality-skills/accessibility |
+| Impeccable | Interface improvement workflows, including Delight and Polish | https://github.com/pbakaus/impeccable |
 
-Invoke first for substantial frontend tasks.
+### Frontend Design
 
-Responsible for:
-
-- Understanding the interface and its purpose.
+Use for:
+- New frontend pages and interfaces.
+- Major redesigns.
 - Establishing visual direction.
-- Layout and composition.
-- Typography and colour.
-- Component design.
-- Frontend implementation.
+- Layout and component decisions.
+- Improving overall interface quality.
 
-emil-design-eng
+This is the primary design resource for substantial frontend work.
 
-Source: https://www.skills.sh/emilkowalski/skills/emil-design-eng
+### Emil Design Engineering
 
-Role: Design engineering specialist.
+Use for:
+- Micro-interactions.
+- Animation and transitions.
+- Interaction feedback.
+- Motion quality.
+- Refining the details that make interfaces feel responsive and intentional.
 
-Invoke during implementation when improving:
+Use alongside Frontend Design when the task benefits from interaction or motion refinement.
 
-- Visual craftsmanship.
-- Spacing and proportions.
-- Interaction details.
-- Animation quality.
-- Component behaviour.
-- Perceived responsiveness.
-- Overall implementation quality.
+### Accessibility
 
-Complements frontend-design rather than replacing it.
+Use throughout implementation, not only at the end.
 
-accessibility
-
-Source: https://www.skills.sh/addyosmani/web-quality-skills/accessibility
-
-Role: Accessibility specialist.
-
-Invoke early during planning and again for a dedicated final audit.
-
-Pay particular attention to:
-
-- Semantic HTML and document structure.
+Pay attention to:
+- Semantic HTML.
 - Keyboard navigation.
-- Visible focus indicators and focus management.
-- Colour contrast.
-- Accessible names and labels.
-- Forms, instructions and error messages.
-- Screen-reader announcements.
-- Dialogs, menus and interactive controls.
+- Focus visibility and management.
+- Accessible forms and labels.
+- Color contrast.
+- Screen reader behavior.
 - Reduced-motion preferences.
-- Responsive zoom and reflow.
-- Touch target sizes.
+- Appropriate ARIA usage.
 
-Use automated and manual testing where available.
+Perform a dedicated accessibility review for substantial interfaces.
 
-Do not treat an automated accessibility score as proof of WCAG compliance.
+### Impeccable
 
-delight
+Use selectively.
 
-Source: https://www.skills.sh/pbakaus/impeccable/delight
+- **Delight:** Consider when meaningful micro-interactions or thoughtful details would improve the experience.
+- **Polish:** Use during final review to identify and address visual and interaction inconsistencies.
 
-Role: Meaningful micro-interactions.
+Follow Impeccable's own instructions for loading its parent skill and using its workflows.
 
-Invoke selectively when the interface benefits from additional interaction quality.
-
-Consider:
-
-- Button feedback.
-- Loading and transition states.
-- Form success feedback.
-- Empty states.
-- Copy-to-clipboard feedback.
-- Contextual animations.
-- Subtle brand personality.
-
-Avoid unnecessary animation and gimmicks.
-
-polish
-
-Source: https://www.skills.sh/pbakaus/impeccable/polish
-
-Role: Final quality assessment.
-
-Invoke after implementation and initial verification.
-
-Load the parent "impeccable" skill first and follow its required preparation.
-
-Use Polish to identify and correct:
-
-- Visual inconsistencies.
-- Alignment and spacing issues.
-- Typography problems.
-- Incomplete interaction states.
-- Responsive defects.
-- Remaining usability and accessibility issues.
-
-Keep the final refinement bounded.
-
-impeccable
-
-Source: https://www.skills.sh/pbakaus/impeccable
-
-Role: Parent Impeccable skill.
-
-Load before using Delight or Polish, following their intended workflow.
+Do not introduce unnecessary decoration or redesigns simply to use these resources.
 
 ---
 
-2. MCP Routing
+## 2. UI Inspiration MCPs
 
-Inspo MCP
+MCPs provide external design references. They do not replace the specialist skills responsible for design and implementation.
 
-Primary purpose: Product UI research.
+### Inspo MCP
 
-Prefer Inspo for:
+Reference: https://inspomcp.dev/mcp
+
+Use for product-oriented interfaces, including:
 
 - SaaS dashboards.
-- Application interfaces.
-- Authentication pages.
-- Forms and settings.
-- Navigation patterns.
-- Pricing pages.
-- Component references.
-- Existing design systems.
-- Real-world desktop and mobile interfaces.
+- Settings pages.
+- Forms and onboarding.
+- Data-heavy interfaces.
+- Product components.
+- Design systems.
+- Existing product UI patterns.
 
-Use it when the task requires understanding how established products solve interface and usability problems.
+Choose Inspo when the task needs practical product interface references, layout patterns, or component inspiration.
 
-Godly MCP
+### Godly MCP
 
-Primary purpose: Creative visual research.
+Reference: https://github.com/noahchalifour/godly-mcp-server
 
-Prefer Godly for:
+Use for creative and visually distinctive websites, including:
 
-- Marketing websites.
 - Landing pages.
-- Hero sections.
+- Marketing websites.
+- Typography inspiration.
 - Creative layouts.
-- Typography treatments.
 - Visual storytelling.
-- Distinctive compositions.
-- Unusual visual treatments.
+- Experimental design directions.
 
-Use it when the task benefits from creative visual exploration rather than conventional product UI references.
+Choose Godly when the task benefits from creative website references or a distinctive visual direction.
 
-Using Both
+### MCP Selection Rules
 
-Use both MCPs when a project benefits from combining:
+| Task | Preferred MCP |
+|---|---|
+| SaaS dashboard | Inspo |
+| Settings or account pages | Inspo |
+| Onboarding flow | Inspo |
+| Product forms and tables | Inspo |
+| Marketing landing page | Godly |
+| Creative portfolio | Godly |
+| Experimental visual direction | Godly |
+| Product with a creative marketing page | Both, when useful |
 
-- Strong product structure and usability from real-world interfaces.
-- Distinctive visual direction from creative websites.
+Do not call both MCPs by default. Use the one that best matches the task.
 
-Do not automatically invoke both.
-
-MCP Research Rules
-
-1. Research before implementation when building substantial new interfaces or redesigning existing ones.
-2. Search with specific design requirements rather than generic queries.
-3. Inspect actual references before drawing conclusions.
-4. Extract useful patterns, principles and design decisions.
-5. Never blindly reproduce an existing website.
-6. Preserve the product's identity and requirements.
-7. Discover available MCP tools and their actual schemas. Never invent tool names or capabilities.
+Discover the actual available MCP tools and their schemas before using them. Never assume tool names, parameters, or capabilities.
 
 ---
 
-3. Task-Based Routing
+## 3. Task-Based Resource Routing
 
-Task| Required resources
-New SaaS dashboard| Frontend Design, Inspo, Emil, Accessibility
-Marketing landing page| Frontend Design, Godly, Inspo when useful, Emil, Accessibility
-Existing component improvement| Relevant specialist, usually Emil
-Authentication interface| Frontend Design, Inspo, Accessibility
-Complex forms| Frontend Design, Inspo, Accessibility
-Creative website| Frontend Design, Godly, Emil
-Accessibility fixes| Accessibility
-Animation implementation| Emil, Delight when appropriate
-Final UI review| Polish, Accessibility where relevant
-Small CSS adjustment| Existing conventions and relevant specialist only
+Use this table as a quick guide.
 
-Delight is optional. Polish is for final assessment, not routine implementation.
+| Task | Required resources |
+|---|---|
+| New SaaS dashboard | Frontend Design, Inspo, Emil, Accessibility |
+| New landing page | Frontend Design, Godly, Emil, Accessibility |
+| Creative portfolio | Frontend Design, Godly, Accessibility |
+| Settings or profile page | Frontend Design, Inspo, Accessibility |
+| Form or onboarding flow | Frontend Design, Inspo, Accessibility |
+| Animation or interaction improvement | Emil, Accessibility where relevant |
+| Accessibility audit | Accessibility |
+| Visual quality review | Polish |
+| Meaningful micro-interaction enhancement | Delight, Emil |
+| Small CSS or layout fix | Relevant specialist only, if needed |
+| Existing component refinement | Frontend Design or Emil, depending on the task |
 
-4. Execution Rules
+This is guidance, not a requirement to load every listed resource regardless of availability or relevance.
 
-Skill invocation
+---
 
-- Use the agent's native mechanism to load installed specialist skills.
-- Invoke specialists when their expertise is relevant.
-- Do not merely mention a skill without consulting its instructions.
-- Do not load every specialist unnecessarily.
-- If native skill invocation is unavailable, use accessible skill files where possible and clearly acknowledge any limitation.
+## 4. Execution Order
 
-Accessibility
+For substantial frontend tasks, follow this general sequence:
 
-Accessibility is continuous, not a final-stage feature.
+### Step 1: Understand the project
 
-Consider accessibility during:
+- Inspect the existing codebase.
+- Identify the framework and styling approach.
+- Understand existing components and design conventions.
+- Identify functional requirements and constraints.
 
-- Design decisions.
-- Component selection.
-- Implementation.
-- Interaction design.
-- Final verification.
+### Step 2: Research references
 
-Conflicting recommendations
+- Select Inspo, Godly, or both based on the interface.
+- Search for relevant references.
+- Inspect useful results rather than collecting references indiscriminately.
+- Extract patterns and ideas, not entire designs to copy.
 
-Resolve conflicts using this priority:
+### Step 3: Establish the design direction
+
+- Load and follow Frontend Design.
+- Define layout, hierarchy, typography, spacing, and visual direction.
+- Respect existing product conventions unless the task calls for changing them.
+
+### Step 4: Implement and refine
+
+- Build the interface using the project's existing stack.
+- Apply Emil Design Engineering when interactions or motion need refinement.
+- Keep accessibility in mind throughout implementation.
+
+### Step 5: Validate accessibility
+
+- Load the Accessibility skill when available.
+- Review semantics, keyboard access, focus behavior, contrast, and form accessibility.
+- Fix issues rather than merely listing them.
+
+### Step 6: Optional enhancement
+
+- Use Delight only when it adds meaningful value.
+- Avoid unnecessary animation, decoration, or complexity.
+
+### Step 7: Final polish
+
+- Use Polish for a bounded final quality review.
+- Fix meaningful visual inconsistencies and interaction defects.
+- Verify the implementation.
+
+---
+
+## 5. Conflict Resolution
+
+When recommendations or instructions conflict, use this priority:
 
 1. User requirements and functional correctness.
 2. Accessibility and usability.
 3. Existing product conventions and design system.
-4. frontend-design's overall direction.
-5. Emil's implementation refinements.
+4. Frontend Design direction.
+5. Emil implementation refinements.
 6. Optional Delight enhancements.
 
-Polish identifies remaining issues; it should not trigger an unnecessary redesign.
+Polish should identify and help resolve genuine quality issues. It should not trigger unnecessary redesigns.
 
-Completion
+---
 
-Do not report an audit, test, or verification as completed unless it was actually performed.
+## 6. Skill Loading and Availability
+
+Use the coding agent's native skill discovery and loading mechanism whenever available.
+
+Important rules:
+
+- A URL in this document is a reference, not proof that a skill is installed.
+- Do not claim to have invoked a specialist skill unless its instructions were actually accessed.
+- Do not assume one agent's skill-loading mechanism works in another agent.
+- If a required skill is unavailable, use the instructions and capabilities that are actually accessible.
+- If an MCP is unavailable, do not pretend to have retrieved external references.
+- Never invent MCP tool names or parameters. Discover their actual schemas first.
+
+The orchestrator coordinates available resources; it does not guarantee that every resource is installed or connected.
+
+---
+
+## 7. Final Quality Standard
+
+A successful result should be:
+
+- Functional.
+- Visually coherent.
+- Responsive where relevant.
+- Accessible.
+- Consistent with the product.
+- Maintainable.
+- Free from unnecessary complexity.
+
+The objective is not to use the most resources. It is to produce the best result with the resources the task actually needs.
