@@ -1,314 +1,181 @@
 # Frontend Orchestrator
 
-A frontend design orchestrator for AI coding agents that coordinates specialist skills and UI inspiration MCPs to build distinctive, accessible, and production-quality interfaces.
+A master frontend skill that coordinates specialist design skills, accessibility guidance, design engineering, and UI inspiration tools to help AI coding agents build better interfaces.
 
-Rather than duplicating existing expertise, it delegates to specialised skills and uses real-world design references to guide implementation.
+Instead of relying on one generic frontend instruction, Frontend Orchestrator determines which resources are useful for each task and coordinates them when needed.
 
-## Features
+## What it coordinates
 
-- **Design orchestration:** Coordinates specialist frontend design skills.
-- **UI inspiration:** Uses Inspo MCP for real-world product interfaces and design systems.
-- **Creative inspiration:** Uses Godly MCP for distinctive websites and visual direction.
-- **Design engineering:** Applies thoughtful interaction and implementation principles.
-- **Accessibility:** Integrates accessibility throughout development.
-- **Micro-interactions:** Introduces meaningful interactions where appropriate.
-- **Final polish:** Coordinates visual and functional quality assessments.
+| Resource | Purpose |
+|---|---|
+| Frontend Design | General frontend design and implementation |
+| Emil Design Engineering | Interaction quality and design craftsmanship |
+| Accessibility | Accessible implementation and auditing |
+| Impeccable | Delight, polish, and final UI refinement |
+| Inspo MCP | Real-world product interfaces and UI references |
+| Godly MCP | Creative websites and visual inspiration |
 
-## How It Works
-
-Frontend Orchestrator follows a flexible workflow:
-
-1. **Understand:** Inspect the task, product, and existing codebase.
-2. **Research:** Gather relevant visual references using Inspo and/or Godly.
-3. **Implement:** Apply frontend design and design engineering guidance.
-4. **Accessibility:** Integrate accessibility throughout implementation and conduct a dedicated audit.
-5. **Delight:** Introduce meaningful micro-interactions where appropriate.
-6. **Polish:** Perform a final visual and functional assessment.
-
-Not every task requires every specialist skill or MCP.
+Resources are selected based on the task. They are not all invoked for every request.
 
 ---
-
-# Requirements
-
-- Node.js (required for the MCP servers).
-- Git.
-- A compatible AI coding agent.
-- Specialist skills installed separately.
-- Inspo and Godly MCP servers configured separately.
 
 # Installation
 
-## 1. Install Frontend Orchestrator
+## 1. Requirements
 
-Using the Skills CLI:
+Install these first:
 
-```bash
-npx skills add Charmingdc/frontend-orchestrator
-```
+- [Node.js](https://nodejs.org/)
+- [VS Code](https://code.visualstudio.com/)
+- [Git](https://git-scm.com/)
 
-Alternatively, clone the repository:
+You should also have GitHub Copilot enabled in VS Code.
 
-```bash
-git clone https://github.com/Charmingdc/frontend-orchestrator.git
-```
+## 2. Install the skills globally
 
-The complete skill directory must be installed, including:
+Use the Skills CLI to install the orchestrator and its dependencies into your agent's personal skill directory.
 
-- `SKILL.md`
-- `references/routing.md`
+This means you install them once, rather than adding them to every project.
 
-Installing the orchestrator does not automatically install its specialist dependencies.
+### VS Code Copilot
 
-## 2. Install Specialist Skills
-
-Frontend Orchestrator delegates to existing specialist skills rather than duplicating their instructions.
-
-Install the following:
-
-### Frontend Design
-
-General frontend design direction and implementation.
+Run these commands:
 
 ```bash
-npx skills add anthropics/skills --skill frontend-design
+npx skills add Charmingdc/frontend-orchestrator -g -a github-copilot
+
+npx skills add anthropics/skills --skill frontend-design -g -a github-copilot
+
+npx skills add emilkowalski/skills --skill emil-design-eng -g -a github-copilot
+
+npx skills add addyosmani/web-quality-skills --skill accessibility -g -a github-copilot
+
+npx skills add pbakaus/impeccable -g -a github-copilot
 ```
 
-### Emil Design Engineering
+The `-g` flag installs globally.
 
-Design engineering, interaction craftsmanship, and implementation quality.
+The `-a github-copilot` flag targets GitHub Copilot.
+
+Your skills will be available across your projects.
+
+### Other supported agents
+
+If you also use Claude Code or Codex, install the same skills for those agents.
+
+**Claude Code:**
 
 ```bash
-npx skills add emilkowalski/skills --skill emil-design-eng
+npx skills add Charmingdc/frontend-orchestrator -g -a claude-code
+
+npx skills add anthropics/skills --skill frontend-design -g -a claude-code
+
+npx skills add emilkowalski/skills --skill emil-design-eng -g -a claude-code
+
+npx skills add addyosmani/web-quality-skills --skill accessibility -g -a claude-code
+
+npx skills add pbakaus/impeccable -g -a claude-code
 ```
 
-### Accessibility
-
-Accessibility implementation and auditing.
+**Codex:**
 
 ```bash
-npx skills add addyosmani/web-quality-skills --skill accessibility
+npx skills add Charmingdc/frontend-orchestrator -g -a codex
+
+npx skills add anthropics/skills --skill frontend-design -g -a codex
+
+npx skills add emilkowalski/skills --skill emil-design-eng -g -a codex
+
+npx skills add addyosmani/web-quality-skills --skill accessibility -g -a codex
+
+npx skills add pbakaus/impeccable -g -a codex
 ```
 
-### Impeccable
-
-Design refinement, micro-interactions, and final polish.
-
-```bash
-npx skills add pbakaus/impeccable
-```
-
-The Impeccable collection includes its parent skill, Delight, and Polish.
-
-These dependencies must be installed separately and made discoverable by your coding agent.
+You only need to run the commands for the agents you actually use.
 
 ---
 
-# MCP Configuration
+# MCP Setup
 
-Frontend Orchestrator uses two design inspiration MCP servers.
+Frontend Orchestrator uses two MCP servers:
 
-## 1. Inspo MCP
+- Inspo
+- Godly
 
-**Purpose:** Real-world product UI research.
+These provide external design references. They are separate from the Agent Skills installed above.
 
-Use Inspo for:
+MCP servers should also be configured globally so they remain available across projects.
 
-- SaaS dashboards.
-- Application interfaces.
-- Forms and settings.
-- Navigation patterns.
-- Component references.
-- Design systems.
-- Typography and colour references.
+## 3. Set up Inspo MCP
 
-### Installation
+Inspo provides real-world product UI references, including dashboards, application screens, components, and design patterns.
 
-Inspo provides a hosted MCP server.
+The hosted server requires no local installation.
 
-Preview its installer:
-
-```bash
-npx -y inspo-mcp install --dry-run
-```
-
-Install:
-
-```bash
-npx -y inspo-mcp install
-```
-
-Alternatively, configure the hosted endpoint manually:
-
-```text
-https://inspomcp.dev/api/mcp
-```
-
-No API key is required.
-
-Official setup: https://inspomcp.dev/mcp
-
-## 2. Godly MCP
-
-**Purpose:** Creative visual inspiration.
-
-Use Godly for:
-
-- Marketing websites.
-- Landing pages.
-- Creative layouts.
-- Hero sections.
-- Typography treatments.
-- Visual storytelling.
-- Distinctive compositions.
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/noahchalifour/godly-mcp-server.git
-```
-
-Enter the directory:
-
-```bash
-cd godly-mcp-server
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-The installation builds the distribution files.
-
-The server entry point is:
-
-```text
-dist/index.js
-```
-
-Keep the cloned repository on your machine because your MCP client will launch the server from this location.
-
-Repository: https://github.com/noahchalifour/godly-mcp-server
-
----
-
-# Agent-Specific Setup
-
-## A. Visual Studio Code — GitHub Copilot
-
-GitHub Copilot is a primary supported environment for Frontend Orchestrator.
-
-VS Code supports the Agent Skills standard natively.
-
-### Step 1. Install Frontend Orchestrator
-
-For personal use, install the skill into:
-
-**Windows:**
-
-```text
-%USERPROFILE%\.copilot\skills\frontend-orchestrator\
-```
-
-**macOS/Linux:**
-
-```text
-~/.copilot/skills/frontend-orchestrator/
-```
-
-For project-level installation, use:
-
-```text
-your-project/
-└── .github/
-    └── skills/
-        └── frontend-orchestrator/
-            ├── SKILL.md
-            └── references/
-                └── routing.md
-```
-
-The complete skill directory must be preserved.
-
-You can also use the VS Code Agent Customizations interface:
-
-1. Open VS Code.
-2. Press `Ctrl + Shift + P`.
-3. Search for `Chat: Open Customizations`.
-4. Open Skills.
-5. Create or install the skill in the appropriate location.
-
-### Step 2. Install Specialist Skills
-
-Install the specialist skills using the Skills CLI.
-
-Make sure they are available to Copilot.
-
-For personal installations, the native location is:
-
-```text
-%USERPROFILE%\.copilot\skills\
-```
-
-A typical structure:
-
-```text
-.copilot/
-└── skills/
-    ├── frontend-orchestrator/
-    ├── frontend-design/
-    ├── emil-design-eng/
-    ├── accessibility/
-    └── impeccable/
-```
-
-Verify that Impeccable exposes its parent skill, Delight, and Polish.
-
-### Step 3. Configure Inspo MCP
+### VS Code Copilot
 
 Open the VS Code Command Palette:
 
-```text
-Ctrl + Shift + P
-```
+`Ctrl + Shift + P`
 
-Run:
+Search for:
 
-```text
-Chat: Open Customizations
-```
+`Chat: Open Customizations`
 
-Select **MCP Servers**.
+Select **MCP Servers**, then:
 
-Choose Add Server and configure Inspo as a remote HTTP server.
-
-Endpoint:
+1. Click Add Server.
+2. Select HTTP.
+3. Enter the endpoint:
 
 ```text
 https://inspomcp.dev/api/mcp
 ```
 
-Alternatively, use the Inspo installer and verify that it configured the native Copilot MCP connection.
+4. Set the server ID to `inspo`.
+5. Select **Global → Copilot Global**.
 
-### Step 4. Configure Godly MCP
+This makes Inspo available across your workspaces.
 
-Open your personal Copilot MCP configuration:
+## 4. Set up Godly MCP
+
+Godly provides creative website inspiration, landing pages, visual layouts, and website screenshots.
+
+Unlike Inspo, Godly runs locally.
+
+### Clone the repository
+
+Run:
+
+```bash
+git clone https://github.com/noahchalifour/godly-mcp-server.git
+
+cd godly-mcp-server
+
+npm install
+```
+
+This installs the dependencies and builds the server.
+
+Keep the cloned repository somewhere permanent. You do not need to clone or install it again for individual projects.
+
+### Connect it to VS Code Copilot
+
+Open your Copilot global MCP configuration:
 
 ```text
 %USERPROFILE%\.copilot\mcp-config.json
 ```
 
-Create the file if it doesn't exist.
-
-Add:
+Add the following:
 
 ```json
 {
   "mcpServers": {
+    "inspo": {
+      "type": "http",
+      "url": "https://inspomcp.dev/api/mcp"
+    },
     "godly": {
       "type": "stdio",
       "command": "node",
@@ -320,269 +187,123 @@ Add:
 }
 ```
 
-Replace the example path with the actual location of your cloned Godly repository.
+Replace the Godly path with the actual absolute path on your computer.
 
-If the file already contains other MCP servers, merge the Godly entry without deleting existing configurations.
-
-You can alternatively add the server through the VS Code Agent Customizations interface.
-
-### Step 5. Verify Installation
-
-1. Start a new Copilot Agent session.
-2. Type `/` to discover available skills.
-3. Confirm that `frontend-orchestrator` appears.
-4. Confirm that the specialist skills are discoverable.
-5. Open MCP Servers and verify that Inspo and Godly are connected.
-
-Invoke the orchestrator:
-
-```text
-/frontend-orchestrator
-```
-
-Official documentation:
-
-- https://code.visualstudio.com/docs/agent-customization/agent-skills
-- https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
-- https://code.visualstudio.com/docs/agents/reference/mcp-configuration
+If the file already contains other MCP servers, add these entries inside the existing `mcpServers` object. Do not overwrite your existing configuration.
 
 ---
 
-## B. Claude Code
+# Using Other Agents
 
-### Step 1. Install Frontend Orchestrator
+The skills are installed globally, but MCP configurations are maintained separately by each agent.
+
+If you use more than one agent, configure the MCP servers for each one.
+
+## Claude Code
+
+Add Inspo:
 
 ```bash
-npx skills add Charmingdc/frontend-orchestrator
+claude mcp add --scope user --transport http inspo https://inspomcp.dev/api/mcp
 ```
 
-Alternatively, install manually into:
+Add Godly:
+
+```bash
+claude mcp add --scope user godly -- node "C:/absolute/path/to/godly-mcp-server/dist/index.js"
+```
+
+## Codex
+
+Open your global Codex configuration:
 
 ```text
-.claude/skills/frontend-orchestrator/
+~/.codex/config.toml
 ```
 
-For personal use:
-
-```text
-~/.claude/skills/frontend-orchestrator/
-```
-
-### Step 2. Install Specialist Skills
-
-```bash
-npx skills add anthropics/skills --skill frontend-design
-
-npx skills add emilkowalski/skills --skill emil-design-eng
-
-npx skills add addyosmani/web-quality-skills --skill accessibility
-
-npx skills add pbakaus/impeccable
-```
-
-### Step 3. Configure Inspo MCP
-
-```bash
-claude mcp add --transport http inspo https://inspomcp.dev/api/mcp
-```
-
-### Step 4. Configure Godly MCP
-
-```bash
-claude mcp add godly -- node "/absolute/path/to/godly-mcp-server/dist/index.js"
-```
-
-### Step 5. Verify
-
-```bash
-claude mcp list
-```
-
-Start Claude Code and invoke:
-
-```text
-/frontend-orchestrator
-```
-
----
-
-## C. OpenAI Codex
-
-### Step 1. Install Frontend Orchestrator
-
-For project-level installation:
-
-```text
-.agents/skills/frontend-orchestrator/
-```
-
-For personal installation:
-
-```text
-~/.agents/skills/frontend-orchestrator/
-```
-
-Alternatively:
-
-```bash
-npx skills add Charmingdc/frontend-orchestrator
-```
-
-### Step 2. Install Specialist Skills
-
-```bash
-npx skills add anthropics/skills --skill frontend-design
-
-npx skills add emilkowalski/skills --skill emil-design-eng
-
-npx skills add addyosmani/web-quality-skills --skill accessibility
-
-npx skills add pbakaus/impeccable
-```
-
-### Step 3. Configure Inspo MCP
-
-Add to your Codex configuration:
+Add:
 
 ```toml
 [mcp_servers.inspo]
 url = "https://inspomcp.dev/api/mcp"
-```
 
-### Step 4. Configure Godly MCP
-
-```toml
 [mcp_servers.godly]
 command = "node"
 args = [
-  "/absolute/path/to/godly-mcp-server/dist/index.js"
+  "C:/absolute/path/to/godly-mcp-server/dist/index.js"
 ]
 ```
 
-Merge these entries with your existing configuration.
-
-### Step 5. Verify
-
-Restart Codex if necessary.
-
-Invoke:
-
-```text
-$frontend-orchestrator
-```
+Restart the relevant agent after configuration.
 
 ---
 
-## D. Other Compatible Agents
+# Verify Your Installation
 
-Agent Skills follows an open standard, but individual agents have different supported directories and MCP configuration formats.
+After installation:
 
-For other clients:
+1. Restart VS Code.
+2. Open a new Copilot chat.
+3. Check that `frontend-orchestrator` appears in the available skills.
+4. Check that the specialist skills are available.
+5. Open MCP Servers and confirm Inspo and Godly are connected.
+6. Test the setup with a frontend task.
 
-1. Install the skill using the Skills CLI if supported.
-2. Otherwise, copy the complete skill directory into the agent's native skill location.
-3. Install specialist dependencies separately.
-4. Configure Inspo and Godly using the agent's MCP documentation.
-5. Verify that the agent can discover the skill and read its supporting references.
-
-Do not assume MCP configuration files are interchangeable between agents.
-
----
-
-# Testing the Orchestrator
-
-After installation, test it with a substantial frontend task.
-
-Example:
+Try:
 
 ```text
 /frontend-orchestrator
 
-Build a modern SaaS dashboard for a project management application.
+Build a modern SaaS dashboard.
 
-Follow your orchestration workflow.
+Use the routing instructions to determine which specialist skills and MCP resources are relevant.
 
-Research relevant dashboard references using Inspo MCP.
-Use Godly MCP only if additional visual inspiration would be useful.
-
-Use your specialist frontend design and design engineering skills.
-
-Consider accessibility throughout implementation.
-
-Introduce meaningful micro-interactions where appropriate.
-
-Perform a dedicated accessibility audit and use Impeccable Polish for the final assessment.
-
-Verify the implementation rather than just describing what should be built.
+Research suitable UI references, implement the interface, and review accessibility and interaction quality.
 ```
 
-### Expected Behaviour
-
-| Stage | Expected Behaviour |
-|---|---|
-| Initialisation | Reads references/routing.md |
-| Planning | Invokes Frontend Design |
-| Research | Uses relevant inspiration MCPs |
-| Implementation | Applies design engineering guidance |
-| Accessibility | Consults accessibility skill |
-| Interactions | Evaluates whether Delight is appropriate |
-| Final assessment | Uses Impeccable Polish |
-
-The orchestrator should not invoke every resource unnecessarily. Its job is to select the appropriate resources based on the task.
+The orchestrator should read its routing reference and select the appropriate resources rather than invoking everything indiscriminately.
 
 ---
 
-# Troubleshooting
+# Updating
 
-### The orchestrator doesn't appear
+You do not need to reinstall everything whenever a skill changes.
 
-- Verify the skill directory.
-- Check that the file is named `SKILL.md`.
-- Check the YAML frontmatter.
-- Restart the agent session.
-- Confirm that Agent Skills support is enabled.
+Update globally installed skills with:
 
-### The routing reference isn't being loaded
-
-- Confirm that `references/routing.md` exists.
-- Check the explicit file-reading instruction in `SKILL.md`.
-- Ensure the complete skill directory was copied.
-
-### Specialist skills aren't being invoked
-
-- Confirm that the specialist skills are installed.
-- Verify that the agent can discover them.
-- Check that the orchestration instructions use the agent's native skill-loading mechanism.
-
-### MCP servers aren't available
-
-- Check the MCP configuration.
-- Verify the Godly server path.
-- Ensure Node.js is installed.
-- Restart the agent session.
-- Inspect MCP connection logs.
-
-### Godly doesn't start
-
-Verify that the repository was cloned and dependencies installed successfully.
-
-Check that:
-
-```text
-dist/index.js
+```bash
+npx skills update -g
 ```
 
-exists.
+To update only Frontend Orchestrator:
+
+```bash
+npx skills add Charmingdc/frontend-orchestrator -g -a github-copilot
+```
+
+To update Godly, pull the latest repository changes:
+
+```bash
+cd /path/to/godly-mcp-server
+
+git pull
+
+npm install
+```
+
+Inspo is hosted, so there is no local installation to update.
 
 ---
 
-# Philosophy
+# Important Notes
 
-Good frontend development goes beyond making interfaces functional.
-
-It requires intentional design, thoughtful engineering, accessibility, and attention to detail.
-
-Frontend Orchestrator brings these disciplines together without duplicating the expertise of existing specialist skills.
+- Global installation makes skills available across projects on the same machine.
+- MCP configuration is also global when you choose the appropriate user-level configuration.
+- Each agent maintains its own MCP configuration.
+- You do not need to add Frontend Orchestrator to every project.
+- Project-level installation is optional when a team needs to share the skill through a repository.
+- The orchestrator does not replace specialist skills. It coordinates their use.
+- An agent must support native Agent Skills and MCP functionality to use the complete workflow.
 
 ## License
 
