@@ -1,105 +1,169 @@
 # Frontend Resource Routing
 
-This document defines how the Frontend Orchestrator selects and coordinates specialist skills and UI inspiration MCPs.
+This document defines how Frontend Orchestrator selects and coordinates specialist skills and UI inspiration MCPs.
 
-The goal is to use the right resource for the right task without loading everything unnecessarily.
+The objective is to use the right resources at the right time without unnecessarily loading everything.
 
-## 1. Specialist Skills
+All dependencies are installed and configured separately by the user. Your responsibility is to discover and use resources available in the current environment, not to install or configure them.
 
-Install these skills separately. Referencing a skill here does not automatically install it or make it available to an agent.
+## 1. Specialist Skill Routing
 
-| Skill | Responsibility | Reference |
-|---|---|---|
-| Frontend Design | Overall interface design, visual direction, layout, and frontend quality | https://www.skills.sh/anthropics/skills/frontend-design |
-| Emil Design Engineering | Interaction design, animation, transitions, and design engineering | https://www.skills.sh/emilkowalski/skills/emil-design-eng |
-| Accessibility | Accessibility principles, implementation, and auditing | https://www.skills.sh/addyosmani/web-quality-skills/accessibility |
-| Impeccable | Interface improvement workflows, including Delight and Polish | https://github.com/pbakaus/impeccable |
+Use the coding agent's native skill discovery and loading mechanism to locate and invoke specialist skills.
+
+Do not assume a skill is available simply because it is listed here.
+
+| Skill | Primary Responsibility |
+|---|---|
+| Frontend Design | Overall interface design, visual direction, layout, and frontend quality |
+| Emil Design Engineering | Interaction design, animation, transitions, and design engineering |
+| Accessibility | Accessibility principles, implementation, and auditing |
+| Impeccable | Interface improvement workflows, including Delight and Polish |
 
 ### Frontend Design
 
-Use for:
-- New frontend pages and interfaces.
+Use as the primary design resource for substantial frontend work.
+
+**When to use:**
+- Building new frontend interfaces.
+- Creating new pages or sections.
 - Major redesigns.
 - Establishing visual direction.
-- Layout and component decisions.
-- Improving overall interface quality.
+- Improving layout and visual hierarchy.
+- Developing consistent component patterns.
 
-This is the primary design resource for substantial frontend work.
+**Expected contribution:**
+- Define the overall visual direction.
+- Establish layout and content hierarchy.
+- Guide typography, spacing, and composition.
+- Ensure the interface feels intentional rather than generic.
+- Maintain consistency across the experience.
 
 ### Emil Design Engineering
 
-Use for:
+Use to refine the implementation and interaction quality of an interface.
+
+**When to use:**
 - Micro-interactions.
-- Animation and transitions.
+- Animations and transitions.
+- Hover, focus, and active states.
+- Scroll-based interactions.
 - Interaction feedback.
-- Motion quality.
-- Refining the details that make interfaces feel responsive and intentional.
+- Motion refinement.
+- Improving the perceived responsiveness of an interface.
+
+**Expected contribution:**
+- Make interactions feel deliberate and responsive.
+- Improve animation timing and easing.
+- Refine transitions and state changes.
+- Avoid unnecessary motion.
+- Ensure animations support usability rather than distract from it.
 
 Use alongside Frontend Design when the task benefits from interaction or motion refinement.
 
 ### Accessibility
 
-Use throughout implementation, not only at the end.
+Accessibility is a continuous requirement, not a final-stage feature.
 
-Pay attention to:
+Apply accessibility considerations throughout design and implementation.
+
+**Pay attention to:**
 - Semantic HTML.
 - Keyboard navigation.
 - Focus visibility and management.
 - Accessible forms and labels.
 - Color contrast.
 - Screen reader behavior.
-- Reduced-motion preferences.
 - Appropriate ARIA usage.
+- Reduced-motion preferences.
+- Responsive text and content.
+- Accessible interactive components.
 
-Perform a dedicated accessibility review for substantial interfaces.
+For substantial frontend tasks, perform a dedicated accessibility review using the specialist skill when available.
+
+Do not add ARIA attributes unnecessarily when native HTML already provides the required semantics.
 
 ### Impeccable
 
-Use selectively.
+Use Impeccable selectively for interface refinement.
 
-- **Delight:** Consider when meaningful micro-interactions or thoughtful details would improve the experience.
-- **Polish:** Use during final review to identify and address visual and interaction inconsistencies.
+It provides different workflows that should be used according to the task.
 
-Follow Impeccable's own instructions for loading its parent skill and using its workflows.
+**Delight**
 
-Do not introduce unnecessary decoration or redesigns simply to use these resources.
+Use when meaningful details can improve the experience.
+
+Examples:
+- Thoughtful interaction feedback.
+- Subtle animations.
+- Empty-state improvements.
+- Small moments of personality.
+- More satisfying transitions.
+
+Do not introduce decorative interactions that add no functional or experiential value.
+
+**Polish**
+
+Use during the final quality review.
+
+Focus on:
+- Visual inconsistencies.
+- Spacing and alignment.
+- Typography issues.
+- Inconsistent component behavior.
+- Missing interaction states.
+- Unfinished interface details.
+
+Follow Impeccable's own instructions for loading its parent skill and invoking its workflows.
+
+Polish should improve the existing direction, not trigger unnecessary redesigns.
 
 ---
 
-## 2. UI Inspiration MCPs
+## 2. UI Inspiration MCP Routing
 
-MCPs provide external design references. They do not replace the specialist skills responsible for design and implementation.
+MCPs provide external design references. They complement specialist skills but do not replace them.
+
+Use MCPs when external visual references would materially improve the result.
 
 ### Inspo MCP
 
 Reference: https://inspomcp.dev/mcp
 
-Use for product-oriented interfaces, including:
+**Primary focus:** Product interface inspiration.
 
+Use for:
 - SaaS dashboards.
 - Settings pages.
 - Forms and onboarding.
 - Data-heavy interfaces.
 - Product components.
+- Navigation patterns.
 - Design systems.
 - Existing product UI patterns.
 
-Choose Inspo when the task needs practical product interface references, layout patterns, or component inspiration.
+**Choose Inspo when:**
+
+The task involves practical product interfaces and you need references for structure, usability, components, or established design patterns.
 
 ### Godly MCP
 
 Reference: https://github.com/noahchalifour/godly-mcp-server
 
-Use for creative and visually distinctive websites, including:
+**Primary focus:** Creative website inspiration.
 
-- Landing pages.
+Use for:
 - Marketing websites.
+- Landing pages.
+- Creative portfolios.
 - Typography inspiration.
-- Creative layouts.
+- Experimental layouts.
 - Visual storytelling.
-- Experimental design directions.
+- Distinctive art direction.
+- Creative website interactions.
 
-Choose Godly when the task benefits from creative website references or a distinctive visual direction.
+**Choose Godly when:**
+
+The task benefits from creative visual references, distinctive layouts, or unconventional website experiences.
 
 ### MCP Selection Rules
 
@@ -114,17 +178,25 @@ Choose Godly when the task benefits from creative website references or a distin
 | Experimental visual direction | Godly |
 | Product with a creative marketing page | Both, when useful |
 
-Do not call both MCPs by default. Use the one that best matches the task.
+**Important:**
 
-Discover the actual available MCP tools and their schemas before using them. Never assume tool names, parameters, or capabilities.
+- Do not call both MCPs by default.
+- Do not research references for every minor frontend change.
+- Prioritize references that are relevant to the actual task.
+- Inspect useful results rather than collecting references indiscriminately.
+- Extract useful patterns and ideas instead of copying entire designs.
+- Discover available MCP tools and their actual schemas before using them.
+- Never invent tool names, parameters, or capabilities.
+
+If an MCP is unavailable, continue with the resources that are accessible. Do not claim to have researched external references when you have not.
 
 ---
 
 ## 3. Task-Based Resource Routing
 
-Use this table as a quick guide.
+Use this table as a quick reference when selecting resources.
 
-| Task | Required resources |
+| Task | Resources |
 |---|---|
 | New SaaS dashboard | Frontend Design, Inspo, Emil, Accessibility |
 | New landing page | Frontend Design, Godly, Emil, Accessibility |
@@ -137,95 +209,165 @@ Use this table as a quick guide.
 | Meaningful micro-interaction enhancement | Delight, Emil |
 | Small CSS or layout fix | Relevant specialist only, if needed |
 | Existing component refinement | Frontend Design or Emil, depending on the task |
+| Responsive layout improvement | Frontend Design, Accessibility |
+| Design system refinement | Frontend Design, Inspo where useful |
 
-This is guidance, not a requirement to load every listed resource regardless of availability or relevance.
+This table is guidance, not a requirement to load every listed resource regardless of availability or relevance.
 
 ---
 
-## 4. Execution Order
+## 4. Execution Workflow
 
-For substantial frontend tasks, follow this general sequence:
+For substantial frontend tasks, follow this sequence.
 
-### Step 1: Understand the project
+### Step 1: Understand the Project
+
+Before making significant changes:
 
 - Inspect the existing codebase.
 - Identify the framework and styling approach.
-- Understand existing components and design conventions.
-- Identify functional requirements and constraints.
+- Understand the existing component structure.
+- Identify existing design tokens and conventions.
+- Understand the functional requirements.
+- Identify relevant technical constraints.
 
-### Step 2: Research references
+Do not introduce a new design direction without understanding the existing product.
 
-- Select Inspo, Godly, or both based on the interface.
-- Search for relevant references.
-- Inspect useful results rather than collecting references indiscriminately.
-- Extract patterns and ideas, not entire designs to copy.
+### Step 2: Select and Research References
 
-### Step 3: Establish the design direction
+Determine whether external inspiration is useful.
 
-- Load and follow Frontend Design.
-- Define layout, hierarchy, typography, spacing, and visual direction.
-- Respect existing product conventions unless the task calls for changing them.
+- Use Inspo for product-oriented interfaces.
+- Use Godly for creative website experiences.
+- Use both only when the task genuinely benefits from both perspectives.
 
-### Step 4: Implement and refine
+Inspect relevant references and identify useful patterns.
 
-- Build the interface using the project's existing stack.
-- Apply Emil Design Engineering when interactions or motion need refinement.
-- Keep accessibility in mind throughout implementation.
+Do not copy references blindly. Adapt ideas to the project's requirements and existing design system.
 
-### Step 5: Validate accessibility
+### Step 3: Establish the Design Direction
 
-- Load the Accessibility skill when available.
-- Review semantics, keyboard access, focus behavior, contrast, and form accessibility.
-- Fix issues rather than merely listing them.
+Load and follow Frontend Design when available.
 
-### Step 6: Optional enhancement
+Determine:
 
-- Use Delight only when it adds meaningful value.
-- Avoid unnecessary animation, decoration, or complexity.
+- Overall visual direction.
+- Layout and composition.
+- Typography hierarchy.
+- Spacing system.
+- Component structure.
+- Responsive behavior.
+- Interaction patterns.
 
-### Step 7: Final polish
+Ensure the direction is appropriate for the product and its users.
 
-- Use Polish for a bounded final quality review.
-- Fix meaningful visual inconsistencies and interaction defects.
-- Verify the implementation.
+### Step 4: Implement and Refine
+
+Implement the interface using the project's existing stack and conventions.
+
+Apply Emil Design Engineering when relevant to:
+
+- Interaction behavior.
+- Animation.
+- Transitions.
+- Micro-interactions.
+- Component feedback.
+
+Avoid unnecessary abstractions and preserve existing functionality.
+
+### Step 5: Validate Accessibility
+
+Apply accessibility guidance throughout implementation.
+
+For substantial tasks, load the Accessibility skill when available and perform a focused review.
+
+Check:
+
+- Semantic structure.
+- Keyboard accessibility.
+- Focus management.
+- Color contrast.
+- Form accessibility.
+- Screen reader considerations.
+- Reduced-motion support.
+
+Fix identified issues rather than merely reporting them.
+
+### Step 6: Optional Enhancement
+
+Consider Impeccable Delight when meaningful enhancements would improve the experience.
+
+Do not add unnecessary animations, decorative elements, or interactions simply to make the interface appear more sophisticated.
+
+### Step 7: Final Polish
+
+Use Impeccable Polish when available.
+
+Review the interface for:
+
+- Visual inconsistencies.
+- Spacing issues.
+- Typography problems.
+- Missing states.
+- Interaction defects.
+- Unfinished details.
+
+Fix meaningful issues while respecting the established design direction.
+
+### Step 8: Verify
+
+Before completing the task:
+
+- Confirm the requested functionality works.
+- Review responsive behavior where relevant.
+- Check important interaction states.
+- Run appropriate tests or checks when available.
+- Report anything that remains unverified.
+
+Never claim successful verification without actually performing it.
 
 ---
 
 ## 5. Conflict Resolution
 
-When recommendations or instructions conflict, use this priority:
+When recommendations from different resources conflict, follow this priority:
 
 1. User requirements and functional correctness.
 2. Accessibility and usability.
 3. Existing product conventions and design system.
 4. Frontend Design direction.
-5. Emil implementation refinements.
+5. Emil Design Engineering refinements.
 6. Optional Delight enhancements.
 
-Polish should identify and help resolve genuine quality issues. It should not trigger unnecessary redesigns.
+Polish should identify and resolve genuine quality issues.
+
+It should not override user requirements, introduce unnecessary complexity, or trigger a redesign without a good reason.
 
 ---
 
-## 6. Skill Loading and Availability
+## 6. Resource Availability and Skill Loading
 
 Use the coding agent's native skill discovery and loading mechanism whenever available.
 
-Important rules:
+Follow these rules:
 
-- A URL in this document is a reference, not proof that a skill is installed.
-- Do not claim to have invoked a specialist skill unless its instructions were actually accessed.
-- Do not assume one agent's skill-loading mechanism works in another agent.
-- If a required skill is unavailable, use the instructions and capabilities that are actually accessible.
-- If an MCP is unavailable, do not pretend to have retrieved external references.
-- Never invent MCP tool names or parameters. Discover their actual schemas first.
+- A skill listed in this document is not necessarily installed or available.
+- Discover a skill before attempting to invoke it.
+- Load the specialist instructions before applying them.
+- Do not claim to have invoked a skill unless its instructions were actually accessed.
+- Do not assume one coding agent's skill-loading mechanism works in another.
+- Do not attempt to install missing dependencies.
+- Do not attempt to configure unavailable MCP servers.
+- If a resource is unavailable, continue with the available resources.
+- Never invent MCP tool names, parameters, or capabilities.
 
-The orchestrator coordinates available resources; it does not guarantee that every resource is installed or connected.
+The orchestrator coordinates available resources. It does not install, configure, or guarantee their availability.
 
 ---
 
 ## 7. Final Quality Standard
 
-A successful result should be:
+Every completed frontend task should aim to be:
 
 - Functional.
 - Visually coherent.
@@ -235,4 +377,6 @@ A successful result should be:
 - Maintainable.
 - Free from unnecessary complexity.
 
-The objective is not to use the most resources. It is to produce the best result with the resources the task actually needs.
+The objective is not to use the most resources.
+
+It is to select the right resources, coordinate them effectively, and produce the best possible frontend result.
